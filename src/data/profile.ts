@@ -32,4 +32,5 @@ export const navItems: NavItem[] = [
   { id: 'projects', label: 'Projects' },
   { id: 'certificates', label: 'Certificates' },
   { id: 'journal', label: 'Journal' },
+  { id: 'contact', label: 'Contact' },
 ];

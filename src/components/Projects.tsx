@@ -5,7 +5,7 @@ import { Section } from './Section';
 
 export function Projects() {
   return (
-    <Section id="projects" title="Projects" subtitle="Things I've built while learning.">
+    <Section id="projects" title="Projects" subtitle="Things I've built and contributed while learning.">
       <div className="grid grid--projects">
         {projects.map((project, index) => (
           <Reveal key={project.title} delay={(index % 2) * 80} className="grid__cell">

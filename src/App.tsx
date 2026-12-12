@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
 import AeroShards from './components/AeroShards.jsx';
 import { Certificates } from './components/Certificates';
+import { Contact } from './components/Contact';
 import { Education } from './components/Education';
 import { Experiences } from './components/Experiences';
 import { Footer } from './components/Footer';
@@ -25,6 +26,12 @@ export default function App() {
     : pathname.endsWith('/certificates.html')
       ? 'certificates'
       : 'home';
+
+  useLayoutEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    document.getElementById(id)?.scrollIntoView();
+  }, [page]);
 
   useEffect(() => {
     if (visitInitialized.current) return;
@@ -110,6 +117,7 @@ export default function App() {
               <Experiences />
               <Education />
               <Projects />
+              <Contact />
             </div>
           </main>
         )}

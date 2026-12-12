@@ -45,6 +45,8 @@ export interface Project {
   icon: IconType;
   /** Path or URL to a thumbnail. Leave empty to show the placeholder. */
   image?: string;
+  /** Accessible description for the project image. */
+  imageAlt?: string;
   /** Leave empty until the link exists. The button then shows as unavailable. */
   projectUrl?: string;
   repoUrl?: string;
