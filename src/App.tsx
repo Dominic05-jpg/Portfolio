@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import AeroShards from './components/AeroShards.jsx';
 import { Certificates } from './components/Certificates';
 import { Education } from './components/Education';
@@ -10,14 +10,56 @@ import { Journal } from './components/Journal';
 import { Projects } from './components/Projects';
 import { TechStack } from './components/TechStack';
 
+function createVisitToken() {
+  const bytes = new Uint8Array(16);
+  window.crypto.getRandomValues(bytes);
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
 export default function App() {
   const [sceneFailed, setSceneFailed] = useState(false);
+  const visitInitialized = useRef(false);
   const pathname = window.location.pathname.toLowerCase();
   const page = pathname.endsWith('/journal.html')
     ? 'journal'
     : pathname.endsWith('/certificates.html')
       ? 'certificates'
       : 'home';
+
+  useEffect(() => {
+    if (visitInitialized.current) return;
+    visitInitialized.current = true;
+
+    const url = new URL(window.location.href);
+    url.searchParams.set('ref', createVisitToken());
+    window.history.replaceState(window.history.state, '', url);
+  }, []);
+
+  const handleAnchorNavigation = (event: MouseEvent<HTMLDivElement>) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      !(event.target instanceof Element)
+    ) {
+      return;
+    }
+
+    const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+    const id = link?.hash.slice(1);
+    const section = id ? document.getElementById(id) : null;
+    if (!link || !id || !section) return;
+
+    event.preventDefault();
+    const url = new URL(window.location.href);
+    url.hash = id;
+    url.searchParams.set('ref', createVisitToken());
+    window.history.pushState(window.history.state, '', url);
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
     <div className="app-shell">
@@ -43,7 +85,7 @@ export default function App() {
           }}
         />
       </div>
-      <div className="app-shell__content">
+      <div className="app-shell__content" onClick={handleAnchorNavigation}>
         <a className="skip-link" href={page === 'home' ? '#tech-stack' : `#${page}`}>
           Skip to content
         </a>

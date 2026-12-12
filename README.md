@@ -34,6 +34,10 @@ removes that item without changing the layout or other sections.
 Buttons whose link is empty show as dashed and unavailable instead of linking
 nowhere. Fill in the URL and they become normal links.
 
+Opening a page or clicking a section link adds a fresh random `ref` query value
+to the URL. Section links keep their hash so they still scroll to the right
+content; the `ref` value is only for a unique-looking URL and is not analytics.
+
 ## Structure
 
 ```
