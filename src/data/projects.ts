@@ -21,7 +21,7 @@ export const projects: Project[] = [
       'A shared workspace for organizing divisions, assigning activities, recording attendance, and reviewing logbook entries with follow-up.',
     tags: ['Organization', 'Activities', 'Attendance', 'Logbook'],
     icon: FaBookOpen,
-    image: '/images/sono-logo.svg',
+    image: '/images/sono-logo.webp',
     imageAlt: 'SONO logo',
     projectUrl: 'https://sono-logbook.vercel.app/',
   },

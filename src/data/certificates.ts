@@ -7,5 +7,11 @@ import type { Certificate } from '../types';
  * Entries with no `image` show a placeholder. Delete or add entries freely.
  */
 export const certificates: Certificate[] = [
-  { title: 'Workshop and Seminar', issuer: 'Organizer name', category: 'Workshop' },
+  {
+    title: 'Educational Tour Certificate of Completion',
+    issuer: 'World of Adventures Travel and Tours',
+    category: 'Educational Tour',
+    description: 'Awarded for completing the educational tour in Davao City on November 24, 2026.',
+    image: '/images/cert.jpg',
+  },
 ];

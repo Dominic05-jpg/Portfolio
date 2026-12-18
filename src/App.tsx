@@ -1,5 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
-import AeroShards from './components/AeroShards.jsx';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
 import { Certificates } from './components/Certificates';
 import { Contact } from './components/Contact';
 import { Education } from './components/Education';
@@ -10,6 +9,8 @@ import { Hero } from './components/Hero';
 import { Journal } from './components/Journal';
 import { Projects } from './components/Projects';
 import { TechStack } from './components/TechStack';
+
+const AeroShards = lazy(() => import('./components/AeroShards.jsx'));
 
 function createVisitToken() {
   const bytes = new Uint8Array(16);
@@ -70,27 +71,31 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <div className="app-shell__background" data-fallback={sceneFailed} aria-hidden="true">
-        <AeroShards
-          shardColor="#896ABD"
-          accentColor="#A855F7"
-          placement="full"
-          material="glass"
-          markers="plus"
-          count={850}
-          depthOfField={0.65}
-          glow={0.3}
-          grain={0.035}
-          vignette={0.45}
-          mouseInteraction
-          pulseOnClick
-          holdToGather
-          dpr={1.5}
-          onError={(error) => {
-            console.error('AeroShards could not initialize:', error);
-            setSceneFailed(true);
-          }}
-        />
+      <div className="app-shell__background" data-fallback={sceneFailed || page !== 'home'} aria-hidden="true">
+        {page === 'home' && (
+          <Suspense fallback={null}>
+            <AeroShards
+              shardColor="#896ABD"
+              accentColor="#A855F7"
+              placement="full"
+              material="glass"
+              markers="none"
+              count={320}
+              depthOfField={0.35}
+              glow={0}
+              grain={0.015}
+              vignette={0.45}
+              mouseInteraction
+              pulseOnClick
+              holdToGather
+              dpr={1.2}
+              onError={(error) => {
+                console.error('AeroShards could not initialize:', error);
+                setSceneFailed(true);
+              }}
+            />
+          </Suspense>
+        )}
       </div>
       <div className="app-shell__content" onClick={handleAnchorNavigation}>
         <a className="skip-link" href={page === 'home' ? '#tech-stack' : `#${page}`}>

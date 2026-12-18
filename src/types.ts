@@ -56,6 +56,7 @@ export interface Certificate {
   title: string;
   issuer: string;
   category: string;
+  description?: string;
   /** Path or URL to the certificate image. Leave empty to show the placeholder. */
   image?: string;
   /** Optional link to verify or view the certificate. */

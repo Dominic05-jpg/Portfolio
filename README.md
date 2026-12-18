@@ -4,6 +4,11 @@ React + TypeScript + CSS, built with Vite.
 
 ## Run it
 
+From the enclosing `kent-villafuerte-portfolio` folder, install the app
+dependencies once with `npm --prefix portfolio install`. The root-level npm
+scripts forward to the app in `portfolio/`, so `npm run dev` works there.
+Alternatively, run the commands below from `portfolio/` itself.
+
 ```bash
 npm install
 npm run dev       # local dev server
